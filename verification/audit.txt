@@ -1,0 +1,13 @@
+order 5 by k [(4, 1)] total 1
+order 6 by k [(4, 1), (5, 1)] total 2
+order 7 by k [(4, 4), (5, 1), (6, 1)] total 6
+order 8 by k [(4, 10), (5, 3), (6, 1), (7, 1)] total 15
+order 9 by k [(4, 49), (5, 22), (6, 6), (7, 1), (8, 1)] total 79
+order 10 by k [(4, 298), (5, 217), (6, 36), (7, 8), (8, 1), (9, 1)] total 561
+order 11 by k [(4, 2397), (5, 4518), (6, 1122), (7, 114), (8, 8), (9, 1), (10, 1)] total 8161
+local connectivity rechecked by split flows: True
+graphs 8825 assignments 44125 ordinary complete exceptions 7
+plan {'delete': 8946, 'mincut': 3772, 'mixed': 1739, 'one': 6477, 'piece': 1787, 'q=0': 48, 'q=1': 1739, 'regular': 561, 'stronger_than_edge_case': 1787, 'vertex': 48}
+cover runs {'Brooks': 1818, 'extended': 41320, 'incomplete': 24980, 'leaf': 370, 'retry': 9, 'slack': 17858, 'twisted_clique': 14}
+example graph6 {'mixed': ('FFzvo', 4), 'q=0': ('I?q`qjy|O', 4), 'q=1': ('FFzvo', 4), 'stronger_than_edge_case': ('FFzvo', 4), 'vertex': ('I?q`qjy|O', 4)}
+All checks passed.

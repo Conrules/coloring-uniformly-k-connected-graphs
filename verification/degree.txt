@@ -1,0 +1,4 @@
+exhaustive coloring checks 7147
+colorable 6892 uncolorable 255
+subroutine events {'Brooks': 78, 'cycle': 81, 'incomplete': 11488, 'leaf': 4895, 'slack': 2405, 'twisted_clique': 77}
+All checks passed.

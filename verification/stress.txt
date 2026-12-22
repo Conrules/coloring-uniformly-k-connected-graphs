@@ -1,0 +1,13 @@
+k 4 n 7 core 7 degree 5 cut (2, 3, 2) new vertices 5
+k 4 n 10 core 10 degree 6 cut (3, 4, 3) new vertices 7
+k 4 n 25 core 25 degree 6 cut (3, 3, 19) new vertices 6
+k 4 n 25 core 24 degree 5 cut (3, 3, 19) new vertices 6
+k 5 n 31 core 31 degree 6 cut (2, 4, 25) new vertices 6
+k 5 n 31 core 30 degree 5 cut (2, 4, 25) new vertices 6
+k 6 n 61 core 61 degree 10 cut (5, 5, 51) new vertices 10
+k 6 n 61 core 60 degree 9 cut (5, 5, 51) new vertices 10
+k 7 n 57 core 57 degree 8 cut (2, 6, 49) new vertices 8
+k 7 n 57 core 56 degree 7 cut (2, 6, 49) new vertices 8
+extension counts {'extensions': 1134, 'proper_core': 4, 'terminal_degree_drop': 2}
+events {'extended': 1134, 'incomplete': 410, 'leaf': 72, 'retry': 6, 'slack': 817}
+All checks passed.

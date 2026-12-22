@@ -1,0 +1,366 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+
+\newcommand{\ordc}{\mathop{\rm ord}\nolimits}
+\newcommand{\cross}[2]{e(#1,#2)}
+\newcommand{\degr}[2]{d_{#1}(#2)}
+\newcommand{\bdry}{\partial}
+\newcommand{\orig}{\mathcal H}
+\newcommand{\slots}{\mathcal L}
+\newcommand{\term}{\mathcal X}
+
+\begin{document}
+
+\paperheading{Coloring Uniformly $k$-Connected Graphs}{Coloring Uniformly k-Connected Graphs}
+
+\paperabstract{Aboulker, Brettell, Havet, Marx and Trotignon asked whether a $k$-coloring of a uniformly $k$-connected graph can be found in polynomial time whenever one exists. They settled the case $k=3$. For $k\ge4$, we prove that every uniformly $k$-connected graph other than $K_{k+1}$ is correspondence $k$-colorable. Our proof gives a polynomial-time algorithm even when $k$ is part of the input. We use a minimum mixed cut to isolate one of the remaining vertices of degree greater than $k$ and compare the obstructions to extending a coloring for the different choices of its color.}{uniform connectivity, Brooks' theorem, correspondence coloring}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Write $\kappa_G(u,v)$ for the maximum size of a family of internally vertex-disjoint $u$--$v$ paths. If $uv\in E(G)$, the edge $uv$ itself counts as one path. A graph is \emph{uniformly $k$-connected} if it has at least $k+1$ vertices and $\kappa_G(u,v)=k$ for every pair of distinct vertices.
+
+Aboulker et al.~\cite[Question~1.7]{A} asked for a polynomial-time algorithm that finds a $k$-coloring of such a graph or reports that none exists. They solved the case $k=3$. The case $k\ge4$ was still listed as open by Bastida and Brettell~\cite[p.~5]{BB}. For $k\ge4$, the stronger hypothesis that a $k$-connected graph has at most $k$ edge-disjoint paths between any two vertices does not follow from uniform $k$-connectivity~\cite{A,G}. Figure~1 illustrates the distinction.
+
+A \emph{correspondence assignment} gives each vertex $v$ a finite set $L(v)$ of local colors. Each edge $uv$ carries a matching between $L(u)$ and $L(v)$. A coloring selects one color per vertex and avoids all matched pairs. We obtain list coloring by matching equal colors on every edge, and ordinary coloring by taking the same list at all vertices. A graph is \emph{correspondence $k$-colorable} if it admits a coloring for every such assignment with lists of size at least $k$ and arbitrary matchings.
+
+In this paper, we prove the following result.
+
+\begin{theorem}\label{main}
+Let $G$ be uniformly $k$-connected, $k\ge4$. If $G\ne K_{k+1}$, every correspondence assignment with $|L(v)|\ge k$ admits a coloring. For an explicit assignment one can find a coloring in polynomial time, even when $k$ is part of the input.
+\end{theorem}
+
+In particular, for $k\ge4$, the only uniformly $k$-connected graph with no ordinary $k$-coloring is $K_{k+1}$. The main difficulty in applying induction is that an induced subgraph need not be uniformly $k$-connected. We choose a cut in the original graph and show that every coloring of the remaining part of one side extends to the entire induced subgraph.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=.66cm]
+\fill[water,rounded corners=6pt] (-3.05,-1.82) rectangle (-1.4,1.82);
+\fill[peach,rounded corners=6pt] (1.4,-1.82) rectangle (3.05,1.82);
+\foreach \name/\x/\y in {x/-2.26/1.18,a/-2.26/-1.18,y/2.26/1.18,b/2.26/-1.18,p/0/1.15,q/0/0,r/0/-1.15}
+ \coordinate (\name) at (\x,\y);
+\foreach \i in {p,q,r} \foreach \j in {x,a,y,b}
+ \draw[draw=muted,line width=.64pt] (\i)--(\j);
+\draw[col] (x)--(a);\draw[imp] (y)--(b);
+\draw[edge] (x) to[bend left=15] (y);
+\foreach \j in {x,a} {\node[cold] at (\j) {};\node[lab,left] at (\j) {$\j$};}
+\foreach \j in {y,b} {\node[hot] at (\j) {};\node[lab,right] at (\j) {$\j$};}
+\foreach \i in {p,q,r} \node[vtx] at (\i) {};
+\node[lab,below] at (-2.22,-1.8) {$A$};\node[lab,below] at (0,-1.8) {$S$};
+\node[lab,below] at (2.22,-1.8) {$B$};
+\end{tikzpicture}
+\caption{A uniformly $4$-connected graph. After deleting at most three vertices, the remaining graph contains a spanning complete bipartite graph with both parts nonempty, unless the deleted set is $S$, in which case the path $axyb$ remains. Only $x,y$ have degree five, and deleting $S$ and $xy$ separates them. Yet $xy$, the three paths of length two and $xapby$ for any $p\in S$ are edge-disjoint.}
+\end{figure}
+
+
+\section{A Minimum Mixed Cut}
+
+Let $G$ be uniformly $k$-connected, where $k\ge4$.
+
+A \emph{mixed cut} is a partition $(A,S,B)$ of $V(G)$ with $A,B$ nonempty. Its order is
+\[
+            \ordc(A,S,B)=|S|+\cross AB
+\]
+where $\cross AB$ counts the edges between $A$ and $B$. Every such cut has order at least $k$. Indeed, the $k$ internally disjoint paths between vertices in opposite sides must each use a different separator vertex or crossing edge. For every pair there is a cut of order $k$ separating it, by Menger's theorem. For an adjacent pair first remove the direct edge and separate the pair with $k-1$ vertices.
+
+Call a vertex \emph{high} if its degree in $G$ exceeds $k$. In every cut of order $k$ with a high vertex on each side, both sides have size at least two, since a vertex alone on one side has degree at most $|S|+\cross AB$. Moreover the crossing edges form a matching. Otherwise moving a repeated endpoint into $S$ would lower the order.
+
+\begin{lemma}\label{cut}
+Let $X$ be any set of at least two high vertices. Among cuts of order $k$ with $A\cap X$ and $B\cap X$ nonempty, minimize $(|A|,|S|)$ lexicographically. Then
+\[
+     |A\cap X|=1,\qquad S\cap X=\varnothing,\qquad
+     |N_G(s)\cap A|\ge2\quad(s\in S).
+\]
+\end{lemma}
+
+\begin{proof}
+Moving $s\in S$ to $B$ changes the order by $|N_G(s)\cap A|-1$. The order cannot decrease, and equality would contradict the minimality of $|S|$. This proves the last assertion. Suppose $x\in A\cap X$ and $y\in ((A\cup S)\cap X)\setminus\{x\}$. Choose a cut $(C,T,D)$ of order $k$ with $x\in C$ and $y\in D$.
+
+Put $P=A\cap C$. Its opposite side $B\cup D$ leaves separator
+\[
+          U=(A\cap T)\cup(S\cap C)\cup(S\cap T).
+\]
+We show that $(P,U,B\cup D)$ has order at most $k$.
+
+If $B\cap D\ne\varnothing$, consider also the opposite corner $(B\cap D,U',A\cup C)$ with $U'=(B\cap T)\cup(S\cap D)\cup(S\cap T)$. The separator sizes sum to $|S|+|T|$. Each edge counted in the two new cuts crosses at least one old cut. An edge counted twice joins $P$ to $B\cap D$ and crosses both. The sum of the new orders is at most $2k$, and each is at least $k$.
+
+Suppose now that $B\cap D=\varnothing$. Since the reversed cut $(D,T,C)$ separates $y$ from $x$, we have $|D|\ge|A|$. Subtracting $|A\cap D|$ from both sides gives
+\[
+                |S\cap D|\ge |P|+|A\cap T|.
+\]
+There are at most $\cross AB$ edges from $P$ to $B$ and at most $|P|$ edges from $P$ to $D$ by the matching property. The new order is at most
+\[
+      |S|-|S\cap D|+|A\cap T|+\cross AB+|P|\le k .
+\]
+
+Thus the corner cut is tight. It separates $x$ and $y$, so minimality forces $P=A$. Now $y\in S\cap D$ has two neighbors in $A\subseteq C$, contradicting the matching property for $(C,T,D)$.
+\end{proof}
+In particular $\delta(G)=k$. Otherwise take $X=V(G)$ in the lemma. A singleton side containing a high vertex cannot have cut order $k$.
+
+\section{Extending a Coloring}\label{sect:extension}
+
+\subsection{The two sides of the cut}
+
+Keep $G$ fixed and suppose $G\ne K_{k+1}$. We color induced subgraphs $J$ using lists of exactly $k$ local colors, discarding any surplus at the outset. A vertex of degree less than $k$ in $J$ can be deleted and restored greedily. Hence we may assume $\delta(J)\ge k$ for nonempty $J$.
+
+Let $X$ consist of the vertices of $J$ that are high in $G$. Every other vertex of $J$ has degree $k$ in $G$ and retains all its neighbors in $J$. This observation lets us use cuts of $G$ even after deleting vertices.
+
+Suppose first that $|X|\ge2$. Apply \textbf{Lemma~\ref{cut}} in $G$ and write $A\cap X=\{x\}$. Define
+\[
+       J_0=J[B\cap V(J)], \qquad
+       R=J[((A\cup S)\cap V(J))\setminus\{x\}] .
+\]
+We identify a subgraph with its vertex set in intersections. Our objective is to extend \emph{any} coloring of $J_0$ to $J$. Both $J_0$ and $R$ are nonempty. Indeed $B$ contains another terminal and $x$ has at most one neighbor in $B$ but at least $k$ in $J$.
+
+Write $q=|N_J(x)\cap B|\le1$. For $U\subseteq V(R)$ put
+\[
+      p(U)=|U\cap S|+\cross{U\cap A}B,\qquad p=p(V(R)).
+\]
+Call a vertex of $R$ with a neighbor in $J_0$ a \emph{contact}. Then $p(U)$ counts the contacts in $U$. Each $s\in S$ has a neighbor in $B$, since otherwise moving $s$ to $A$ lowers the cut order. All vertices of $R$ retain their neighbors, and the crossing edges form a matching. Consequently $p+q\le k$.
+
+Let $\partial_R U$ be the set of vertices of $R-U$ with a neighbor in $U$. For every $U\subseteq V(R)$, we have
+\begin{equation}\label{port}
+ p(U)\ge\min\{|U|,\,k-1-|\partial_R U|\}.
+\end{equation}
+Indeed, if $U\subseteq S$, then $p(U)=|U|$. Otherwise, take $U\cap A$ as one side of a cut in $G$ with separator $(U\cap S)\cup\partial_R U\cup\{x\}$. All neighbors of $U$ belong to $J$, so every crossing edge has its other end in $B$. The cut has order $p(U)+|\partial_R U|+1\ge k$. In particular, the second term in~\eqref{port} is a lower bound whenever $U$ meets $A$.
+
+Every component $C$ of $R$ meets $A$. Indeed, a vertex of $C$ in $S$ has at least two neighbors in $A$ by \textbf{Lemma~\ref{cut}}, at most one of which is $x$. Hence $p(C)\ge k-1$. Since $p\le k<2(k-1)$, $R$ is connected and
+\begin{equation}\label{count}
+           k-1\le p\le k-q .
+\end{equation}
+
+\subsection{Obstructions to extension}
+
+We recall the part of the DP-degree theorem needed here~\cite{KO}. A block is a maximal 2-connected subgraph or a bridge with its ends. A proof giving the required algorithm is in \textbf{Section~\ref{sec:degree}}.
+
+\begin{lemma}[Degree obstruction]\label{deg}
+Let a connected simple graph $R$ have a correspondence assignment with $|L(u)|\ge d_R(u)$ at each vertex. If it admits no coloring, all these inequalities are equalities. Each block $D$ is a clique or a cycle, regular of degree $r_D$. At $u$ the list is a disjoint union of palettes $P_D(u)$, one of size $r_D$ per incident block. For every edge $uw$ of $D$ its matching pairs $P_D(u)$ bijectively with $P_D(w)$. The empty list at an isolated vertex is the obstruction with no blocks.
+\end{lemma}
+
+\begin{lemma}\label{extend}
+With the above notation, every coloring of $J_0$ extends to $J$.
+\end{lemma}
+\begin{proof}
+Delete the colors forbidden by the fixed coloring of $J_0$. At $x$ a set $M$ of $m\ge k-q$ choices remains. For each $a\in M$, color $x$ with $a$ and let $L_a(u)$ be the remaining list at $u\in V(R)$. Since each neighbor in $J-R$ forbids at most one color and $d_J(u)=k$, we have $|L_a(u)|\ge k-(d_J(u)-d_R(u))=d_R(u)$.
+
+Suppose all choices fail. Apply \textbf{Lemma~\ref{deg}} to each of the resulting assignments on $R$, writing $P^a_D(u)$ for its palettes. The lists of vertices outside $N_R(x):=N_J(x)\cap V(R)$ are fixed. At every $u\in N_R(x)$ the list changes by excluding one of $m$ distinct colors. Indeed, a choice at $x$ that failed to exclude a fresh color at $u$ would leave a list larger than $d_R(u)$. The matching condition makes these exclusions distinct.
+
+Call a block $D$ \emph{varying} if $P^a_D(u)$ depends on $a$ at some vertex $u$. It then varies everywhere on $D$. The matching on each edge is fixed before the deletions, so a fixed palette at one end forces a fixed palette at the other. Some block varies since $N_R(x)\ne\varnothing$.
+
+\begin{claim}\label{endblock}
+Let $D$ be the only varying block, or a leaf of the minimal subtree of the block-cutvertex tree spanning the varying blocks. In the latter case let $z$ be the cutvertex next to $D$ in that subtree. Every vertex of $D$ other than the possible $z$ is adjacent to $x$, and $r_D\ge m-1$.
+\end{claim}
+
+\begin{proof}[Proof of the claim]
+At such a vertex $u$ all other incident palettes are fixed. The disjoint union therefore changes, forcing $u\in N_R(x)$. None of the $m$ possible exclusions at $u$ can belong to a fixed palette, because each is absent for one choice of $a$. For each $a$ the other $m-1$ colors must all lie in $P^a_D(u)$.
+\end{proof}
+
+For any block $D$ in \textbf{Claim~\ref{endblock}}, let $U=V(D)\setminus\{z\}$ if $z$ exists, and $U=V(D)$ otherwise. Each vertex in $U$ is adjacent to $x$, so $r_D\le k-1$. If equality holds, every vertex of $U$ has all its neighbors in $V(D)\cup\{x\}$. Hence $p(U)=0$ and $|\partial_R U|\le1$, contrary to~\eqref{port} since $U\ne\varnothing$.
+
+It follows from $r_D\ge m-1\ge k-q-1$ and $q\le1$ that
+\[
+         q=1,\qquad m=k-1,\qquad r_D=k-2,\qquad p=k-1 .
+\]
+If more than one block varies, choose two leaves of the minimal subtree in \textbf{Claim~\ref{endblock}}. Delete the cutvertex $z$ next to the first leaf in this subtree. The two blocks, with $z$ removed where necessary, lie in distinct components of $R-z$, each of order at least $k-2$ since $r_D=k-2$ for either leaf block. Each component has boundary contained in $\{z\}$. By~\eqref{port} we obtain $p\ge2(k-2)>k-1$, a contradiction.
+
+Thus precisely one block $D$ varies. By \textbf{Claim~\ref{endblock}}, $V(D)\subseteq N_R(x)$. The reverse inclusion follows since all palettes outside $D$ are fixed. Every $u\in V(D)$ has $k-2$ neighbors in $D$, the neighbor $x$, and exactly one further neighbor in $J$.
+
+In $R-E(D)$ distinct vertices of $D$ lie in different components by the block structure. Each of these components has a contact. Indeed, if $u$ has its extra neighbor in $J_0$, it is itself a contact. Otherwise there is a nonempty branch off $D$ at $u$. If this branch has no contact, its only way out in $G$ is through $u$. All its vertices retain their neighbors in $J$ and none sees $x$. This contradicts $k$-connectivity. Thus
+\[
+               k-1\le |V(D)|\le p=k-1 .
+\]
+This argument includes a cycle of arbitrary length when $k=4$. In particular $d_J(x)=|V(D)|+q=k$.
+
+Finally, $p+q=k=|S|+\cross AB$. Hence $S\subseteq V(J)$ and all edges between $A$ and $B$ belong to $J$. The vertex $x$ was high in $G$, so it has a neighbor outside $J$, necessarily in $A$. The nonempty set $A\setminus V(J)$ has no edge to $B$ and none to $R$, whose vertices retain every neighbor. Its only possible neighbor outside the set is $x$, contradicting $k$-connectivity. This proves the extension lemma.
+\end{proof}
+
+\section{The Coloring Algorithm}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Start with $J=G$ and use induction on $|V(J)|$. The empty graph needs no colors. A vertex of degree at most $k-1$ in $J$ can be restored after coloring the remainder. For $\delta(J)\ge k$ and $|X|\ge2$, first color $J_0$ by induction and then apply \textbf{Lemma~\ref{extend}}. Only one smaller instance is needed.
+
+If $\delta(J)\ge k$ and $|X|\le1$, then $J=G$. Otherwise the vertices of $J-X$ could have no neighbors outside $J$, and $X$ would separate them from the rest of $G$. If $X=\varnothing$, the graph is $k$-regular and 2-connected. It is neither a clique nor a cycle, so \textbf{Lemma~\ref{deg}} supplies a coloring.
+
+If $X=\{x\}$, color $x$ arbitrarily. The remaining graph $G-x$ is $(k-1)$-connected, with minimum degree at least $k-1\ge3$. It is a single block and cannot be a cycle. If it were a clique, every neighbor of $x$ would have degree $|V(G)|-1=k$, which contradicts $d_G(x)>k$. The remaining lists meet the degree bounds, so again \textbf{Lemma~\ref{deg}} applies.
+\end{proof}
+
+We now describe how to choose the cut in polynomial time. Let $n=|V(G)|$ and $b=(n+1)^2$. For each ordered pair of distinct vertices $x,y\in X$, split every vertex $u$ into $u^-,u^+$. Give the arc $u^-\to u^+$ capacity $b+1$, and the reverse arc capacity greater than the total capacity of all arcs other than the large reverse arcs. For each edge $uv$ add arcs $u^+\to v^-$ and $v^+\to u^-$ of capacity $b$. Finally add arcs $u^+\to y^-$ of capacity $n+1$ for all $u$.
+
+Take a minimum cut from $x^+$ to $y^-$. No large reverse arc crosses it. A vertex with both halves on the source side belongs to $A$, a split vertex to $S$, and a vertex with both halves on the sink side to $B$. The cut costs exactly
+\[
+             b\bigl(|S|+\cross AB\bigr)+(n+1)|A|+|S|.
+\]
+Conversely every such partition separating $x,y$ gives this cost. The lower-order terms are smaller than $b$. Minimizing over all terminal pairs therefore implements \textbf{Lemma~\ref{cut}}. The network is always built on $G$.
+
+The network for a fixed ordered pair is independent of $J$, so we need at most $n(n-1)$ minimum cut computations over the entire recursion. Each recursive call reduces the order of $J$, so there are at most $n$ nonempty instances. Each extension tries at most $k$ choices and invokes the polynomial degree routine below. For ordinary coloring $K_{k+1}$ is an immediate negative instance. For a given correspondence assignment on this clique the same degree routine decides feasibility. This proves the algorithmic assertion for all inputs satisfying the promise.
+
+\section{Coloring from Lists of Size at Least the Degree}\label{sec:degree}
+
+\begin{proof}[Proof of \textbf{Lemma~\ref{deg}}]
+If a vertex has more colors than its degree, color greedily in reverse order of a breadth-first search rooted there. Each vertex except the last has an uncolored neighbor, and the root has slack. Hence assume equality everywhere.
+
+For an isolated vertex the assertion is immediate. Suppose first that the graph consists of one block. If an edge $uv$ has a color at $u$ unmatched to the available list at $v$, choose it at $u$. The remainder is connected and $v$ has more available colors than its remaining degree. Thus failure requires perfect matchings on all edges and a regular block, say of degree $r$.
+
+A cycle is decided by trying both choices at the first vertex and walking around it. For a clique fix a vertex $z$ and consider each color at $z$ in turn. If the two colors matched to this color at some two other vertices are compatible, give these vertices the matched colors and finish greedily with $z$ last. This is possible since the two vertices together forbid just one color at $z$. If no such choice is possible for any color at $z$, transport names from $z$ to all other vertices along their matchings. All edges then forbid equality, and the clique on $r+1$ vertices with $r$ names is uncolorable. This includes a bridge.
+
+For any other block we have $r\ge3$. Find two nonadjacent neighbors $u,v$ of some $z$ whose deletion leaves the block connected. Such a triple exists. Remove a vertex $w$. If the remainder is 2-connected, pair $w$ with a vertex at distance two from it in the original block, which exists by regularity and noncompleteness. Otherwise $w$ has neighbors in the interiors of two distinct leaf blocks of the remainder by 2-connectivity. Deleting one such neighbor in each of these two blocks leaves the remainder connected, and $w$ still has a neighbor since $r\ge3$. These two nonadjacent vertices give the required pair, with $z=w$. In either case color $u,v$ with the colors matched to the same color at $z$. The connected graph left after deleting $u,v$ has a surplus color at $z$, so the greedy argument applies.
+
+Now suppose that the graph has several blocks. Choose a leaf block $D$ with cutvertex $v$ and put $r=d_D(v)$. Test the block using any $r$ as yet unmarked colors at $v$, keeping the lists of all other vertices. On success store the extension for the color used at $v$, mark that color as accepted and repeat with the unmarked colors.
+
+If fewer than $r$ unmarked colors remain, retain the accepted colors and discard the rest at $v$. After removing $D-v$, the vertex $v$ has slack. If a test fails, the one-block argument supplies a regular clique or cycle with perfect matchings on the tested palettes. Precisely the $r$ tested colors at $v$ fail. Every other color extends, since its choice leaves slack at a neighbor in the connected graph $D-v$.
+
+Delete the failed colors and $D-v$, and continue on the smaller graph. When the remainder is colored, restore the leaf blocks in reverse order. On failure, each removed block contributed a disjoint palette at its cutvertex, as claimed. Each successful test accepts a new color, so the number of tests and all the required searches are polynomial.
+\end{proof}
+
+\section{Small Examples}
+
+For each order from 5 to 11 we used \texttt{geng} from nauty~\cite{nauty} to generate the simple graphs of minimum degree at least four up to isomorphism. With $k$ set to the minimum degree, we checked connectivity after each deletion of $k-1$ vertices. For pairs of high vertices we tested for a separator of size at most $k$, or at most $k-1$ after deleting a direct edge. We also checked the retained graphs by computing maximum flows for all pairs.
+
+\begin{center}
+\begin{tabular}{@{}r rr rr@{}}
+\toprule
+Order & Candidates & Uniform & $k=4$ & $k\ge5$\\
+\midrule
+5 & 1 & 1 & 1 & 0\\
+6 & 4 & 2 & 1 & 1\\
+7 & 29 & 6 & 4 & 2\\
+8 & 424 & 15 & 10 & 5\\
+9 & 15,471 & 79 & 49 & 30\\
+10 & 1,249,973 & 561 & 298 & 263\\
+11 & 187,095,840 & 8,161 & 2,397 & 5,764\\
+\midrule
+Total & 188,361,742 & 8,825 & 2,760 & 6,065\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of these $8{,}825$ graphs, $1{,}787$ have a pair with more than $k$ edge-disjoint paths. We ran five assignments on each graph, including the ordinary assignment. In the ordinary case the seven complete graphs were the only failures. All returned colorings were checked against their input conflicts. A further $7{,}147$ degree instances were compared with exhaustive search. Tests on larger graphs included induced subgraphs in which a terminal of original degree $k+1$ had dropped to degree $k$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{A} P. Aboulker, N. Brettell, F. Havet, D. Marx and N. Trotignon,
+\Doi{10.1002/jgt.22109}{Coloring graphs with constraints on connectivity},
+\emph{J. Graph Theory} \textbf{85} (2017), 814--838. See \href{https://arxiv.org/pdf/1505.01616\#page=5}{arXiv:1505.01616, Question~1.7}.
+\bibitem{BB} S. Bastida and N. Brettell,
+\href{https://arxiv.org/pdf/2603.17113\#page=5}{A Brooks-type theorem for the $k$-choosability of graphs with maximum local edge-connectivity $k$}, arXiv:2603.17113, 2026.
+\bibitem{G} F. G\"oring, T. Hofmann and M. Streicher, \Doi{10.1002/jgt.22820}{Uniformly connected graphs}, \emph{J. Graph Theory} \textbf{101} (2022), 210--225.
+\bibitem{KO} S.-J. Kim and K. Ozeki, \Doi{10.1002/jgt.22425}{A note on a Brooks' type theorem for DP-coloring}, \emph{J. Graph Theory} \textbf{91} (2019), 148--161.
+\bibitem{nauty} B.~D. McKay and A. Piperno, \href{https://pallini.di.uniroma1.it/}{nauty and Traces}, program \texttt{geng}, version 2.9.3.
+\end{thebibliography}
+\end{document}
